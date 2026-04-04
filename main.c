@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: embostan <embostan@student.42kocaeli.co    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/14 16:36:26 by embostan          #+#    #+#             */
+/*   Updated: 2026/04/04 21:33:29 by embostan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "ft_printf.h"
 #include <stdio.h>
@@ -47,15 +58,63 @@ int main(void)
     mine = ft_printf("Mine: %s | %d | %d\n", (char *)NULL, INT_MIN, INT_MAX);
     real = printf("Real: %s | %d | %d\n", (char *)NULL, INT_MIN, INT_MAX);
     printf("Return -> Mine: [%d] | Real: [%d]\n", mine, real);
-    print_line();
 
-    printf("Test 6: Evo test\n");
-    mine = ft_printf("Mine: %%% ");
+    // 6. EDGE CASES: PERCENTAGE TRAPS
+    print_line();
+    printf("TEST 6: Yuzde Tuzaklari (2 tane %%, 3 tane %%, %%v, %%%%v)\n");
+    mine = ft_printf("Mine: %%");
     printf("\n");
-    real = printf("Real: %%% ");
+    real = printf("Real: %%");
+    printf("\nReturn -> Mine: [%d] | Real: [%d]\n", mine, real);
+    real = 0;
+    mine = 0;
+    mine = ft_printf("Mine: %%%");
+    printf("\n");
+    real = printf("Real: %%%");
+    printf("\nReturn -> Mine: [%d] | Real: [%d]\n", mine, real);
+    real = 0;
+    mine = 0;
+    mine = ft_printf("Mine: %%v");
+    printf("\n");
+    real = printf("Real: %%v");
+    printf("\nReturn -> Mine: [%d] | Real: [%d]\n", mine, real);
+    real = 0;
+    mine = 0;
+    mine = ft_printf("Mine: %v");
+    printf("\n");
+    real = printf("Real: %v");
+    printf("\nReturn -> Mine: [%d] | Real: [%d]\n", mine, real);
+    
+    // 7. EDGE CASES: NULL CHAR & EMPTY
+    print_line();
+    printf("TEST 7: NULL Karakter ve Bos Metin\n");
+    mine = ft_printf("Mine: %c", '\0');
+    printf(" (sonu)\n");
+    real = printf("Real: %c", '\0');
+    printf(" (sonu)\n");
+    printf("Return -> Mine: [%d] | Real: [%d]\n", mine, real);
+
+    // 8. HEX & POINTER EXTREMES
+    print_line();
+    printf("TEST 8: Hex ve Pointer Uc Durumlar\n");
+    mine = ft_printf("Mine: %p | %x | %X\n", (void *)-1, 0, 0);
+    real = printf("Real: %p | %x | %X\n", (void *)-1, 0, 0);
+    printf("Return -> Mine: [%d] | Real: [%d]\n", mine, real);
+
+    print_line();
+    ft_printf("Test 6: yüzde | yüzde boşluk yüzde\n");
+    mine = ft_printf("Mine : %");
+    ft_printf("\n");
+    real = printf("Real : %");
+    printf("\n");
+    printf("Return -> Mine: [%d] | Real: [%d]\n", mine, real);
+    real = 0;
+    mine = 0;
+    mine = ft_printf("% % % % % v");
+    ft_printf("\n");
+    real = printf("% % % % % v");
     printf("\n");
     printf("Return -> Mine: [%d] | Real: [%d]\n", mine, real);
     print_line();
-
     return (0);
 }
