@@ -1,14 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: embostan <embostan@student.42kocaeli.co    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/14 16:36:26 by embostan          #+#    #+#             */
-/*   Updated: 2026/03/25 20:01:22 by embostan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "ft_printf.h"
 #include <stdio.h>
@@ -57,6 +46,14 @@ int main(void)
     printf("TEST 5: Limitler ve NULL Koruması\n");
     mine = ft_printf("Mine: %s | %d | %d\n", (char *)NULL, INT_MIN, INT_MAX);
     real = printf("Real: %s | %d | %d\n", (char *)NULL, INT_MIN, INT_MAX);
+    printf("Return -> Mine: [%d] | Real: [%d]\n", mine, real);
+    print_line();
+
+    printf("Test 6: Evo test\n");
+    mine = ft_printf("Mine: %%% ");
+    printf("\n");
+    real = printf("Real: %%% ");
+    printf("\n");
     printf("Return -> Mine: [%d] | Real: [%d]\n", mine, real);
     print_line();
 
