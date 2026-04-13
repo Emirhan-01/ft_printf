@@ -6,7 +6,7 @@
 /*   By: embostan <embostan@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/14 17:15:53 by embostan          #+#    #+#             */
-/*   Updated: 2026/04/13 18:06:59 by embostan         ###   ########.fr       */
+/*   Updated: 2026/04/13 18:26:17 by embostan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int ft_printf(const char *format, ...)
 		}
 		else
 			tmp = ft_putchar(*format);
-		if (tmp == -1) // BURASI EKSİK OLAN KONTROL
+		if (tmp == -1)
 			return (va_end(args), -1);
 		i += tmp;
 		format++;
