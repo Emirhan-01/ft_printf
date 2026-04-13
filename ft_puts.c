@@ -6,7 +6,7 @@
 /*   By: embostan <embostan@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/14 16:16:56 by embostan          #+#    #+#             */
-/*   Updated: 2026/03/25 18:22:05 by embostan         ###   ########.fr       */
+/*   Updated: 2026/04/13 18:16:26 by embostan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ int	ft_putstr(char *str)
 
 	i = 0;
 	if (!str)
-		return (ft_putstr("(null)"));// !str durumunda dönecek değere bak !!!
+		return (ft_putstr("(null)"));
 	while (*str)
 	{
 		write(1, str, 1);
