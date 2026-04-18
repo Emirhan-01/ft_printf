@@ -76,7 +76,7 @@ ft_printf("Merhaba %s! Sayı: %d\n", "dünya", 42);
 
 The implementation iterates over the format string character by character. When a `%` is encountered, it switches to a dispatcher that maps the specifier to a dedicated handler function. Arguments are retrieved using `va_list` / `va_arg`.
 
-Numbers are printed using recursive decomposition (base 10 for integers, base 16 for hex). This ensures correct ordering without auxiliary buffers. Hex conversion uses a base string lookup. Pointers are printed with a `0x` prefix and cast to `unsigned long`.
+Numbers are printed using recursive decomposition (base 10 for integers, base 16 for hex). This ensures correct ordering without auxiliary buffers. To ensure consistency in numerical conversions, hex-based operations are handled through a common helper function. In accordance with the original printf behavior, the 0x prefix is manually added only for %p conversions, and the address data is processed as an unsigned long to prevent data loss. No prefix is used for %x and %X conversions.
 
 A modular design is chosen (one function per specifier) to comply with Norminette constraints and improve maintainability. Low-level output is performed via `write` to avoid stdio.
 
@@ -84,7 +84,7 @@ A modular design is chosen (one function per specifier) to comply with Norminett
 
 Format string karakter karakter dolaşılır. `%` görüldüğünde uygun handler fonksiyonu çağrılır ve argümanlar `va_arg` ile alınır.
 
-Sayılar recursive yöntemle yazdırılır (integer için base 10, hex için base 16). Bu yöntem buffer kullanmadan doğru sıralı çıktı sağlar. Hex dönüşümü base string ile yapılır. Pointer değerleri `0x` prefix ile ve `unsigned long` olarak yazdırılır.
+Sayılar recursive yöntemle yazdırılır (integer için base 10, hex için base 16). Bu yöntem buffer kullanmadan doğru sıralı çıktı sağlar. Sayısal dönüşümlerde tutarlılığı sağlamak adına, hex tabanlı işlemler ortak bir yardımcı fonksiyon üzerinden yürütülmüştür. Orijinal printf davranışına uygun olarak; %p dönüşümlerinde '0x' ön eki manuel olarak eklenmiş ve adres verisi veri kaybını önlemek için unsigned long tipinde işlenmiştir. %x ve %X dönüşümlerinde ise herhangi bir ön ek kullanılmamıştır.
 
 Kod yapısı modülerdir (her specifier için ayrı fonksiyon). Bu yapı hem Norminette uyumu sağlar hem de bakım kolaylığı sunar. Çıktı işlemleri `write` ile gerçekleştirilir.
 
@@ -133,12 +133,4 @@ AI tools were used to better understand concepts such as variadic functions, for
 * Maksimum 5 fonksiyon / dosya
 * Maksimum 4 parametre / fonksiyon
 
----
 
-## Conclusion
-
-This project provides a strong foundation in C programming and system-level thinking.
-
-## Sonuç
-
-Bu proje C programlama ve sistem seviyesinde düşünme konusunda güçlü bir temel sağlar.
