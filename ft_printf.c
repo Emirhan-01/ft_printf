@@ -6,7 +6,7 @@
 /*   By: embostan <embostan@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/14 17:15:53 by embostan          #+#    #+#             */
-/*   Updated: 2026/04/13 18:26:17 by embostan         ###   ########.fr       */
+/*   Updated: 2026/04/18 11:28:46 by embostan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,56 +64,3 @@ int ft_printf(const char *format, ...)
 	va_end(args);
 	return (i);
 }
-
-/*int	per(char c, va_list args)
-{
-	int	res;
-	if (c == '%')
-		res = ft_putchar('%');
-	else
-		res = checker(c, args);
-	return (res);
-}
-
-
-int	ft_printf(const char *format, ...)
-{
-	va_list	args;
-	int		i;
-
-	i = 0;
-	va_start(args, format);
-	while (*format)
-	{
-		if (*format == '%')
-		{
-			format++;
-			if (*format)
-				i += per(*format, args);
-		}
-		else
-		{
-			ft_putchar(*format);
-			i++;
-		}
-		format++;
-	}
-	va_end(args);
-	return (i);
-}
-int	per(char c, va_list args)
-{
-	int	i;
-
-	i = 0;
-	if(c == '%')
-		{
-			i++;
-			c++;
-		}
-	if(i % 2 == 0)
-		return(-1);
-	else
-		checker(c, args);
-	return (0);
-}*/
