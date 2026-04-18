@@ -6,15 +6,15 @@
 /*   By: embostan <embostan@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/14 17:15:53 by embostan          #+#    #+#             */
-/*   Updated: 2026/04/18 11:28:46 by embostan         ###   ########.fr       */
+/*   Updated: 2026/04/18 12:17:21 by embostan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int checker(char spec, va_list args)
+int	checker(char spec, va_list args)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (spec == 'c')
@@ -37,11 +37,12 @@ int checker(char spec, va_list args)
 		return (-1);
 	return (i);
 }
-int ft_printf(const char *format, ...)
+
+int	ft_printf(const char *format, ...)
 {
-	va_list args;
-	int i;
-	int tmp;
+	va_list	args;
+	int		i;
+	int		tmp;
 
 	i = 0;
 	va_start(args, format);

@@ -6,15 +6,15 @@
 /*   By: embostan <embostan@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/17 17:32:04 by embostan          #+#    #+#             */
-/*   Updated: 2026/04/13 18:26:23 by embostan         ###   ########.fr       */
+/*   Updated: 2026/04/18 12:15:29 by embostan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef LIBFTPRINTF_H
-# define LIBFTPRINTF_H
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
 
-#include <stdarg.h>
-#include <unistd.h>
+# include <stdarg.h>
+# include <unistd.h>
 
 int	ft_putchar(char c);
 int	ft_putnbr_base(long nb, int is_unsigned);
