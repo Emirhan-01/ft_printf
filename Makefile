@@ -12,19 +12,27 @@ SRC 	= ft_printf.c ft_puts.c
 
 OBJS	= $(SRC:.c=.o)
 
+DEF_COLOR   = \033[0;39m
+YELLOW      = \033[0;93m
+GREEN       = \033[0;92m
+
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(AR) $(NAME) $(OBJS)
+	@ar -rcs $(NAME) $(OBJS)
+	@echo "$(GREEN)ft_printf compiled successfully!$(DEF_COLOR)"
 
 %.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	@echo "$(YELLOW)Compiling: $< $(DEF_COLOR)"
+	@$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(RM) $(OBJS)
+	@rm -f $(OBJS)
+	@echo "$(YELLOW)Object files removed.$(DEF_COLOR)"
 
 fclean: clean
-	$(RM) $(NAME)
+	@rm -f $(NAME)
+	@echo "$(YELLOW)Library files removed.$(DEF_COLOR)"
 
 re: fclean all
 
