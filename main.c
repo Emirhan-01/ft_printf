@@ -50,9 +50,9 @@ int main(void)
     print_line();
 
     printf("Test 6: Evo test\n");
-    mine = ft_printf("Mine: %%%");
+    mine = ft_printf("Mine: %%% mir");
     printf("\n");
-    real = printf("Real: %%%");
+    real = printf("Real: %%% mir");
     printf("\n");
     printf("Return -> Mine: [%d] | Real: [%d]\n", mine, real);
     print_line();
