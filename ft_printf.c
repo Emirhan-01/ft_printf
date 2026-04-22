@@ -6,7 +6,7 @@
 /*   By: embostan <embostan@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/14 17:15:53 by embostan          #+#    #+#             */
-/*   Updated: 2026/04/21 17:54:04 by embostan         ###   ########.fr       */
+/*   Updated: 2026/04/23 00:53:11 by embostan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,10 @@ int	checker(char spec, va_list args)
 	else if (spec == '%')
 		i += ft_putchar('%');
 	else
-		return (-1);
+	{
+		i += ft_putchar('%');
+		i += ft_putchar(spec);
+	}
 	return (i);
 }
 

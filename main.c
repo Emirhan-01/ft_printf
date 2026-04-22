@@ -49,13 +49,21 @@ int main(void)
     printf("Return -> Mine: [%d] | Real: [%d]\n", mine, real);
     print_line();
 
-    printf("Test 6: Evo test\n");
-    mine = ft_printf("Mine: %%% mir");
+    printf("Test 6: %%V\n");
+    mine = ft_printf("Mine: %V");
     printf("\n");
-    real = printf("Real: %%% mir");
+    real = printf("Real: %V");
     printf("\n");
     printf("Return -> Mine: [%d] | Real: [%d]\n", mine, real);
     print_line();
 
-    return (0);
+    printf("Test 7: 3 yüzde\n");
+    mine = ft_printf("Mine : %%%");
+    printf("\n");
+    real = printf("Real: %%%");
+    printf("\n");
+    printf("Return -> Mine: [%d] | Real: [%d]\n", mine, real);
+    print_line();
+
+    return(0);
 }
