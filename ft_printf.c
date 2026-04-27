@@ -6,7 +6,7 @@
 /*   By: embostan <embostan@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/14 17:15:53 by embostan          #+#    #+#             */
-/*   Updated: 2026/04/23 00:53:11 by embostan         ###   ########.fr       */
+/*   Updated: 2026/04/27 19:08:20 by embostan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,11 +47,13 @@ int	ft_printf(const char *format, ...)
 	int		i;
 	int		tmp;
 
+	if (!format)
+			return (va_end(args), -1);
 	i = 0;
 	va_start(args, format);
 	while (*format)
 	{
-		if (*format == '%' && *(format + 1) == '\0')
+		if ((*format == '%' && *(format + 1) == '\0'))
 			return (va_end(args), -1);
 		if (*format == '%')
 			tmp = checker(*(++format), args);
