@@ -111,13 +111,22 @@ Kod yapısı modülerdir (her specifier için ayrı fonksiyon). Bu yapı hem Nor
 ## Resources
 
 * C standard `printf` documentation
-* stdarg.h documentation
+* GeeksforGeeks : https://www.geeksforgeeks.org/c/variadic-functions-in-c/
+
+## Kaynaklar
+
+* C standart `printf` dökümantasyonu
+* GeeksforGeeks : https://www.geeksforgeeks.org/c/variadic-functions-in-c/
+
+---
 
 ### AI Usage
 
 AI tools were used to better understand concepts such as variadic functions, format parsing strategies, and edge case identification. No direct code was copied; all implementations were written, tested, and refined manually.
 
-## Kaynaklar
+### AI Kullanımı
+
+Değişken sayıda argüman alan fonksiyonlar, format ayrıştırma stratejileri ve uç durum tespiti gibi kavramları daha iyi anlamak için yapay zeka araçları kullanıldı. Doğrudan kod kopyalanmadı; tüm uygulamalar manuel olarak yazıldı, test edildi ve iyileştirildi.
 
 ---
 
